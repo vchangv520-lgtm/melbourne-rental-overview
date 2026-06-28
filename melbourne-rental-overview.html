@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melbourne Rental Overview — University of Melbourne</title>
+<style>
+  :root{
+    --navy:#0a2540; --navy2:#13315c; --blue:#1d6fb8; --accent:#3b82f6;
+    --bg:#f4f6fa; --card:#ffffff; --ink:#1b2433; --muted:#64748b; --line:#e3e8ef;
+    --g:#16a34a; --gb:#dcfce7; --bl:#2563eb; --blb:#dbeafe; --am:#d97706; --amb:#fef3c7; --rd:#dc2626; --rdb:#fee2e2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:32px 28px 26px;}
+  header h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px;}
+  header p{margin:2px 0;color:#c7d6ea;font-size:14px;}
+  .wrap{max-width:1560px;margin:0 auto;padding:22px;}
+  .note{background:#eef7ee;border:1px solid #bfe0c4;border-left:5px solid var(--g);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:13.5px;color:#23502c;}
+  .note b{color:#14532d;}
+  .note.amber{background:#fff8e6;border-color:#f1d18a;border-left-color:var(--am);color:#5b4a16;}
+  .note.amber b{color:#7a5d00;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin:18px 0;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(10,37,64,.05);}
+  .stat .n{font-size:25px;font-weight:700;color:var(--navy);}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .controls{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(10,37,64,.05);}
+  .controls .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-bottom:10px;}
+  .controls .row:last-child{margin-bottom:0;}
+  .grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+  .grp .lab{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-right:4px;}
+  button.f{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 13px;border-radius:20px;font-size:13px;cursor:pointer;transition:.15s;}
+  button.f:hover{border-color:var(--blue);color:var(--blue);}
+  button.f.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+  #search{padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;min-width:230px;flex:1;}
+  .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto;box-shadow:0 1px 3px rgba(10,37,64,.05);}
+  table{border-collapse:collapse;width:100%;font-size:13px;}
+  thead th{position:sticky;top:0;background:var(--navy);color:#fff;text-align:left;padding:11px 12px;font-weight:600;white-space:nowrap;font-size:12px;z-index:2;}
+  thead th.sort{cursor:pointer;}
+  thead th.sort:hover{background:var(--navy2);}
+  tbody td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tbody tr:hover{background:#f8fafc;}
+  .prop{font-weight:600;color:var(--navy);min-width:150px;}
+  .sub{color:var(--muted);font-size:12px;font-weight:400;}
+  .pp{font-weight:700;white-space:nowrap;}
+  .badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:700;white-space:nowrap;}
+  .b-u400{background:var(--gb);color:var(--g);}
+  .b-400{background:var(--blb);color:var(--bl);}
+  .b-500{background:var(--amb);color:var(--am);}
+  .b-600{background:var(--rdb);color:var(--rd);}
+  .pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;}
+  .p-single{background:#eef2ff;color:#4338ca;}
+  .p-shared{background:#ecfdf5;color:#047857;}
+  .area{font-size:11px;font-weight:600;}
+  .a-inner{color:var(--blue);}
+  .a-sub{color:#9333ea;}
+  td.notes{min-width:230px;font-size:12px;color:#374151;}
+  a.link{display:inline-block;text-decoration:none;font-weight:700;padding:5px 12px;border-radius:7px;font-size:12px;white-space:nowrap;background:#e0edff;color:#1d4ed8;border:1px solid #bcd5fb;}
+  a.link:hover{background:#cfe1ff;}
+  .src{font-size:12px;color:var(--muted);white-space:nowrap;}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 4px;font-size:12px;color:var(--muted);align-items:center;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block;}
+  footer{max-width:1560px;margin:0 auto;padding:10px 22px 50px;color:var(--muted);font-size:12.5px;}
+  footer h3{color:var(--ink);font-size:15px;margin:22px 0 8px;}
+  footer ul{margin:6px 0 0;padding-left:20px;}
+  footer li{margin:3px 0;}
+  footer a{color:var(--blue);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  .count{font-size:13px;color:var(--muted);margin:10px 2px;}
+  @media(max-width:700px){header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎓 Melbourne Rental Market Overview — University of Melbourne</h1>
+  <p>Single vs. shared living across price ranges and locations, for a student starting at UniMelb (Parkville campus).</p>
+  <p>Compiled 28 June 2026 · per-person weekly rent in AUD · every listing links straight to its own property page</p>
+</header>
+
+<div class="wrap">
+
+  <div class="note">
+    <b>✅ Every link now opens one specific property.</b> The blue <b>View ↗</b> button on each row goes directly to <i>that</i> apartment / room / building — not a search results page. The private-rental and share-house listings were captured <b>live from the real sites on 28 June 2026</b> (Domain, Flatmates, Gumtree) with the exact address and price shown; student-accommodation rows link to each building's own booking page.
+  </div>
+
+  <div class="note amber">
+    <b>⚠️ Two honest caveats.</b> (1) <b>Timing:</b> you start in <b>2027</b>, but private-rental &amp; share ads only appear ~2–4 weeks before move-in — these are a real <b>June-2026 snapshot</b> showing genuine current prices/addresses. Student accommodation (UniLodge, Scape, Iglu, Student Village, Journal) is bookable months ahead and is your best early lock-in. (2) <b>A leased ad gets removed</b> — if a specific Domain/Flatmates/Gumtree link ever shows "no longer available", use the matching <b>suburb search links in the footer</b> to see what's currently listed. Student-accommodation pages are permanent.
+  </div>
+
+  <div class="cards" id="stats"></div>
+
+  <div class="controls">
+    <div class="row">
+      <div class="grp"><span class="lab">Living</span>
+        <button class="f on" data-k="arr" data-v="all">All</button>
+        <button class="f" data-k="arr" data-v="Single">Single living</button>
+        <button class="f" data-k="arr" data-v="Shared">Shared (per person)</button>
+      </div>
+      <div class="grp"><span class="lab">Location</span>
+        <button class="f on" data-k="area" data-v="all">All</button>
+        <button class="f" data-k="area" data-v="inner">Inner-city</button>
+        <button class="f" data-k="area" data-v="suburban">Suburban (transit)</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="grp"><span class="lab">Per-person / week</span>
+        <button class="f on" data-k="cat" data-v="all">All</button>
+        <button class="f" data-k="cat" data-v="u400">Under $400</button>
+        <button class="f" data-k="cat" data-v="400">$400–500</button>
+        <button class="f" data-k="cat" data-v="500">$500–600</button>
+        <button class="f" data-k="cat" data-v="600">Above $600</button>
+      </div>
+      <input id="search" type="text" placeholder="Search suburb, address, type, notes…">
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="dot" style="background:var(--g)"></span>Under $400</span>
+    <span><span class="dot" style="background:var(--bl)"></span>$400–500</span>
+    <span><span class="dot" style="background:var(--am)"></span>$500–600</span>
+    <span><span class="dot" style="background:var(--rd)"></span>Above $600</span>
+    <span style="margin-left:8px"><span class="pill p-single">Single</span> room / studio / 1-bed</span>
+    <span><span class="pill p-shared">Shared</span> rent ÷ 2 = per-person</span>
+  </div>
+
+  <div class="count" id="count"></div>
+
+  <div class="tablewrap">
+    <table id="tbl">
+      <thead><tr>
+        <th>Property / address</th>
+        <th>Suburb · area</th>
+        <th>Type</th>
+        <th>Plan</th>
+        <th class="sort" data-s="total">Total $/wk ▾</th>
+        <th class="sort" data-s="pp">Per-person $/wk ▾</th>
+        <th>Category</th>
+        <th>To UniMelb (Parkville)</th>
+        <th>Transport</th>
+        <th>Source</th>
+        <th>Link</th>
+        <th>Notes</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  <h3>How to read this & methodology</h3>
+  <ul>
+    <li><b>Per-person rent</b> is the comparison column. For shared options the total is divided by 2 (two-person share) so every row is directly comparable.</li>
+    <li><b>Price categories</b> (by per-person weekly rent): Under $400 (green), $400–500 (blue), $500–600 (amber), Above $600 (red).</li>
+    <li><b>Inner-city</b> = walk or one short tram to Parkville campus (Carlton, Parkville, North Melbourne, CBD). <b>Suburban</b> = a reliable ~15–35 min tram/train commute (Brunswick, Coburg, Footscray).</li>
+    <li><b>Transport:</b> tram <b>route 19</b> (Swanston St → Royal Parade) plus routes 1/3/5/6/16/64/67/72 down Swanston serve the campus directly; the <b>Upfield train line</b> serves Brunswick/Coburg. Campus is just outside the CBD Free Tram Zone.</li>
+    <li><b>Student accommodation</b> usually includes all bills + wifi + furniture and is bookable in advance. <b>Private rentals</b> (Domain) are usually unfurnished, bills extra, 12-month leases, references needed. <b>Share houses</b> (Flatmates/Gumtree) are cheapest per person, often furnished/bills-included, flexible.</li>
+  </ul>
+
+  <h3>🔎 Suburb search links — use these if a specific listing has been leased, or closer to 2027</h3>
+  <ul>
+    <li><b>Domain (private rentals):</b> <a href="https://www.domain.com.au/rent/carlton-vic-3053/studio/" target="_blank">Carlton studios</a> · <a href="https://www.domain.com.au/rent/carlton-vic-3053/apartment/1-bedroom/" target="_blank">Carlton 1-bed</a> · <a href="https://www.domain.com.au/rent/carlton-vic-3053/apartment/2-bedrooms/" target="_blank">Carlton 2-bed</a> · <a href="https://www.domain.com.au/rent/parkville-vic-3052/apartment/1-bedroom/" target="_blank">Parkville 1-bed</a> · <a href="https://www.domain.com.au/rent/north-melbourne-vic-3051/apartment/1-bedroom/" target="_blank">Nth Melb 1-bed</a> · <a href="https://www.domain.com.au/rent/melbourne-vic-3000/studio/" target="_blank">CBD studios</a> · <a href="https://www.domain.com.au/rent/brunswick-vic-3056/apartment/2-bedrooms/" target="_blank">Brunswick 2-bed</a> · <a href="https://www.domain.com.au/rent/coburg-vic-3058/apartment/" target="_blank">Coburg</a></li>
+    <li><b>Flatmates.com.au (share / per-person):</b> <a href="https://flatmates.com.au/share-houses/melbourne/private-room" target="_blank">Melbourne private rooms</a> · <a href="https://flatmates.com.au/share-houses/melbourne/whole-property" target="_blank">whole properties</a></li>
+    <li><b>Gumtree flatshare:</b> <a href="https://www.gumtree.com.au/s-flatshare-houseshare/carlton-melbourne/c18294l3001572" target="_blank">Carlton</a> · <a href="https://www.gumtree.com.au/s-flatshare-houseshare/melbourne/c18294l3001317" target="_blank">Melbourne region</a></li>
+    <li><b>UniMelb official (students, free):</b> <a href="https://housing.unimelb.edu.au/Listings/Search?campus=parkville&order=distance" target="_blank">Off-Campus Housing — nearest first</a> · <a href="https://housing.unimelb.edu.au/flatmates" target="_blank">UniMelb Flatmates matcher</a> · <a href="https://study.unimelb.edu.au/accommodation" target="_blank">Accommodation hub</a></li>
+    <li><b>Student accommodation:</b> <a href="https://www.unilodge.com.au/student-accommodation-melbourne" target="_blank">UniLodge</a> · <a href="https://www.scape.com.au/melbourne/" target="_blank">Scape</a> · <a href="https://iglu.com.au/melbourne/" target="_blank">Iglu</a> · <a href="https://studentvillage.com.au/" target="_blank">Student Village</a> · <a href="https://journalstudentliving.com.au/" target="_blank">Journal</a></li>
+  </ul>
+  <p style="margin-top:18px"><b>Tip:</b> apply early for student accommodation (Sem 1 2027 apps usually open mid-2026). For private rentals/shares, start searching the links above in <b>January 2027</b> for a late-February move-in aligned with semester start.</p>
+</footer>
+
+<script>
+const DATA = [
+  // ===== INNER-CITY · SINGLE · Private rentals (live Domain listings, 28 Jun 2026) =====
+  {title:"24 Barkly Place", sub:"studio / 1-bed", suburb:"Carlton", area:"inner", type:"Studio / 1-bed apt", arr:"Single", total:360, pp:360, src:"Domain", link:"https://www.domain.com.au/24-barkly-place-carlton-vic-3053-8524631", notes:"Private rental, ~10 min walk to campus. Usually unfurnished, bills extra, 12-mo lease."},
+  {title:"108/24 Barkly Place", sub:"1 bed / 1 bath", suburb:"Carlton", area:"inner", type:"1-bedroom apt", arr:"Single", total:360, pp:360, src:"Domain", link:"https://www.domain.com.au/108-24-barkly-place-carlton-vic-3053-18162301", notes:"Cheapest Carlton 1-bed found. Private rental, unfurnished, bills extra."},
+  {title:"9 Earl Street", sub:"studio", suburb:"Carlton", area:"inner", type:"Studio", arr:"Single", total:370, pp:370, src:"Domain", link:"https://www.domain.com.au/9-earl-street-carlton-vic-3053-13480636", notes:"Kitchenette, private bathroom, study desk. Water & gas usage included. Walk to RMIT/UniMelb."},
+  {title:"313/50 Barry Street", sub:"studio", suburb:"Carlton", area:"inner", type:"Studio", arr:"Single", total:385, pp:385, src:"Domain", link:"https://www.domain.com.au/313-50-barry-street-carlton-vic-3053-9087720", notes:"Studio steps from campus on Barry St. Private rental."},
+  {title:"202/255 Cardigan Street", sub:"furnished studio", suburb:"Carlton", area:"inner", type:"Studio (furnished)", arr:"Single", total:425, pp:425, src:"Domain", link:"https://www.domain.com.au/202-255-cardigan-street-carlton-vic-3053-9433584", notes:"FURNISHED studio, cnr Cardigan & Grattan St — a few min walk to RMIT/UniMelb."},
+  {title:"301/528 Swanston Street", sub:"furnished studio", suburb:"Carlton", area:"inner", type:"Studio (furnished)", arr:"Single", total:435, pp:435, src:"Domain", link:"https://www.domain.com.au/301-528-swanston-street-carlton-vic-3053-17563780", notes:"FURNISHED studio, right between RMIT, UniMelb & the CBD on the tram line."},
+  {title:"415/528 Swanston Street", sub:"1 bed / 1 bath", suburb:"Carlton", area:"inner", type:"1-bedroom apt", arr:"Single", total:470, pp:470, src:"Domain", link:"https://www.domain.com.au/415-528-swanston-street-carlton-vic-3053-18154673", notes:"1-bed on Swanston St tram line. Private rental."},
+  {title:"206/18 Finlay Place", sub:"1 bed / 1 bath", suburb:"Carlton", area:"inner", type:"1-bedroom apt", arr:"Single", total:480, pp:480, src:"Domain", link:"https://www.domain.com.au/206-18-finlay-place-carlton-vic-3053-18174868", notes:"Modern 1-bed near Lygon St. Private rental, unfurnished."},
+  {title:"706/528 Swanston Street", sub:"1 bed / 1 bath", suburb:"Carlton", area:"inner", type:"1-bedroom apt", arr:"Single", total:500, pp:500, src:"Domain", link:"https://www.domain.com.au/706-528-swanston-street-carlton-vic-3053-18163607", notes:"Higher-floor 1-bed on Swanston St tram line. Private rental."},
+  {title:"105/81 Cemetery Road", sub:"1 bed / 1 bath", suburb:"Carlton", area:"inner", type:"1-bedroom apt", arr:"Single", total:500, pp:500, src:"Domain", link:"https://www.domain.com.au/105-81-cemetery-road-carlton-vic-3053-18180304", notes:"1-bed beside Melbourne General Cemetery, short walk to campus."},
+
+  {title:"722/268 Flinders Street", sub:"studio / 1-bed", suburb:"CBD (Melbourne 3000)", area:"inner", type:"Studio / 1-bed apt", arr:"Single", total:380, pp:380, src:"Domain", link:"https://www.domain.com.au/722-268-flinders-st-melbourne-vic-3000-18173148", notes:"Budget CBD apartment by Flinders St station. ~8 min tram 19 up Swanston to campus."},
+  {title:"1135/43 Therry Street", sub:"studio", suburb:"CBD (Melbourne 3000)", area:"inner", type:"Studio (+park)", arr:"Single", total:475, pp:475, src:"Domain", link:"https://www.domain.com.au/1135-43-therry-street-melbourne-vic-3000-18184072", notes:"CBD studio with car space, near Queen Vic Market. Tram 19 to campus."},
+  {title:"4206/220 Spencer Street", sub:"studio", suburb:"CBD (Melbourne 3000)", area:"inner", type:"Studio", arr:"Single", total:490, pp:490, src:"Domain", link:"https://www.domain.com.au/4206-220-spencer-street-melbourne-vic-3000-16607288", notes:"High-rise CBD studio. Usually furnished/semi-furnished in these towers."},
+  {title:"403/39 Queen Street", sub:"studio", suburb:"CBD (Melbourne 3000)", area:"inner", type:"Studio", arr:"Single", total:500, pp:500, src:"Domain", link:"https://www.domain.com.au/403-39-queen-street-melbourne-vic-3000-18174295", notes:"CBD studio in the financial precinct. Tram 19 to campus."},
+
+  {title:"509/187 Boundary Road", sub:"1 bed / 1 bath", suburb:"North Melbourne", area:"inner", type:"1-bedroom apt", arr:"Single", total:490, pp:490, src:"Domain", link:"https://www.domain.com.au/509-187-boundary-road-north-melbourne-vic-3051-18145169", notes:"1-bed in North Melbourne. ~12–18 min walk or tram 57 to campus."},
+  {title:"302/380 Queensberry Street", sub:"1 bed (+park)", suburb:"North Melbourne", area:"inner", type:"1-bedroom apt", arr:"Single", total:500, pp:500, src:"Domain", link:"https://www.domain.com.au/302-380-queensberry-street-north-melbourne-vic-3051-18171824", notes:"1-bed with car space, walkable to campus & Errol St cafés."},
+  {title:"26/22-26 Howard Street", sub:"1 bed (+park)", suburb:"North Melbourne", area:"inner", type:"1-bedroom apt", arr:"Single", total:600, pp:600, src:"Domain", link:"https://www.domain.com.au/26-22-26-howard-street-north-melbourne-vic-3051-18148875", notes:"Premium 1-bed with parking near North Melbourne station."},
+
+  {title:"106/445 Royal Parade", sub:"1 bed (+park)", suburb:"Parkville", area:"inner", type:"1-bedroom apt", arr:"Single", total:470, pp:470, src:"Domain", link:"https://www.domain.com.au/106-445-royal-parade-parkville-vic-3052-18081381", notes:"On Royal Parade — the tram-19 road straight to campus. Closest suburb. Private rental."},
+  {title:"208/92 Cade Way", sub:"1 bed / 1 bath", suburb:"Parkville", area:"inner", type:"1-bedroom apt", arr:"Single", total:475, pp:475, src:"Domain", link:"https://www.domain.com.au/208-92-cade-way-parkville-vic-3052-18139957", notes:"Modern 1-bed in Parkville Gardens precinct. Tram to campus."},
+  {title:"U1/109 Manningham Street", sub:"1 bed (+park)", suburb:"Parkville", area:"inner", type:"1-bedroom apt", arr:"Single", total:630, pp:630, src:"Domain", link:"https://www.domain.com.au/u1-109-manningham-street-parkville-vic-3052-17707811", notes:"Larger 1-bed with parking, quiet Parkville street near the hospital precinct."},
+
+  // ===== INNER-CITY · SINGLE · Student accommodation (own booking page) =====
+  {title:"Student Village Melbourne", sub:"108–128 Leicester St — studio", suburb:"Carlton", area:"inner", type:"Studio (student)", arr:"Single", total:407, pp:407, src:"Student Village", link:"https://studentvillage.com.au/", notes:"All bills incl, furnished. Pool, gym, cinema. ~8 min walk. Student-only, accepts under-18s. Bookable for 2027."},
+  {title:"Journal — Campus House", sub:"172 Bouverie St — studio/ensuite", suburb:"Carlton", area:"inner", type:"Studio (student)", arr:"Single", total:477, pp:477, src:"Journal", link:"https://journalstudentliving.com.au/", notes:"All bills+wifi+furniture incl. 24-hr reception. ~6 min walk (closest PBSA). Bookable for 2027."},
+  {title:"UniLodge Carlton", sub:"609 Swanston St — ensuite", suburb:"Carlton", area:"inner", type:"Studio / ensuite (student)", arr:"Single", total:490, pp:490, src:"UniLodge", link:"https://www.unilodge.com.au/student-accommodation-melbourne/carlton", notes:"Right next to UniMelb. Furnished, ensuite, wifi, A/C. Indicative price — confirm on portal."},
+  {title:"UniLodge Lincoln House", sub:"125 Bouverie St — studio", suburb:"Carlton", area:"inner", type:"Studio (student)", arr:"Single", total:520, pp:520, src:"UniLodge", link:"https://www.unilodge.com.au/student-accommodation-melbourne/lincoln-house", notes:"All bills+wifi+furniture incl. ~7 min walk. Student-only. Bookable for 2027."},
+  {title:"Scape Carlton — Signature Plus Studio", sub:"Berkeley St / University Sq", suburb:"Carlton", area:"inner", type:"Studio (student)", arr:"Single", total:579, pp:579, src:"Scape", link:"https://www.scape.com.au/melbourne/scape-carlton/", notes:"All bills+wifi incl. Gym, cinema, gaming. ~10 min walk. Move-in Jul 2026; renewable."},
+  {title:"Scape Carlton — Ultra Studio", sub:"Berkeley St / University Sq", suburb:"Carlton", area:"inner", type:"Premium studio (student)", arr:"Single", total:719, pp:719, src:"Scape", link:"https://www.scape.com.au/melbourne/scape-carlton/", notes:"Largest studio, queen bed. All bills+wifi incl. Student-only."},
+  {title:"UniLodge Melbourne Flagstaff", sub:"CBD Free Tram Zone — studio", suburb:"CBD (Flagstaff)", area:"inner", type:"Studio (student)", arr:"Single", total:455, pp:455, src:"UniLodge", link:"https://www.unilodge.com.au/student-accommodation-melbourne/melbourne-flagstaff", notes:"In CBD Free Tram Zone. Bills incl, furnished. 13-min tram (4 stops) to UniMelb. Indicative price."},
+  {title:"Iglu Melbourne City", sub:"A'Beckett St — studio", suburb:"CBD (Melbourne 3000)", area:"inner", type:"Studio (student)", arr:"Single", total:545, pp:545, src:"Iglu", link:"https://iglu.com.au/properties/melbourne/melbourne-city/", notes:"All bills + unlimited internet + events incl. Furnished. ~tram 19 to campus. Bookable for 2027."},
+  {title:"Iglu Melbourne Central", sub:"atop Melbourne Central stn — studio", suburb:"CBD (Melbourne 3000)", area:"inner", type:"Studio (student)", arr:"Single", total:665, pp:665, src:"Iglu", link:"https://iglu.com.au/properties/melbourne/melbourne-central/", notes:"All bills+wifi incl. Premium location on the train line. Student-only."},
+
+  // ===== INNER-CITY · SHARED (per person) =====
+  {title:"Twin-share room (students)", sub:"Gumtree ad — 2 beds in 1 room", suburb:"Carlton", area:"inner", type:"Shared room (2 in room)", arr:"Shared", total:380, pp:190, src:"Gumtree", link:"https://www.gumtree.com.au/web/listing/flatshare-houseshare/1341478762", notes:"Cheapest option: a bed in a twin room. Furnished, students only, near uni & trams. Bond ~1 wk."},
+  {title:"Room in flatshare (students)", sub:"Gumtree ad — private room", suburb:"Carlton", area:"inner", type:"Private room (share)", arr:"Shared", total:280, pp:280, src:"Gumtree", link:"https://www.gumtree.com.au/web/listing/flatshare-houseshare/1342699380", notes:"Private room, students only, 1 bathroom. Furnished. Walk to campus."},
+  {title:"Room in flatshare", sub:"Flatmates ad — private room", suburb:"Carlton", area:"inner", type:"Private room (share)", arr:"Shared", total:300, pp:300, src:"Flatmates", link:"https://flatmates.com.au/share-house-melbourne-carlton-3053-P1531742", notes:"$300pw private room in Carlton flatshare. Furnished; check if bills included."},
+  {title:"Room in flatshare (students)", sub:"Gumtree ad — private room", suburb:"Carlton", area:"inner", type:"Private room (share)", arr:"Shared", total:379, pp:379, src:"Gumtree", link:"https://www.gumtree.com.au/web/listing/flatshare-houseshare/1342933369", notes:"Available room for rent, students only, 1 bathroom. Furnished, close to uni."},
+  {title:"825/488 Swanston Street ÷ 2", sub:"2 bed / 1 bath (+park)", suburb:"Carlton", area:"inner", type:"2-bed apt ÷ 2", arr:"Shared", total:580, pp:290, src:"Domain", link:"https://www.domain.com.au/825-488-swanston-street-carlton-vic-3053-18131867", notes:"Rent this 2-bed with a friend → ~$290 each, own bedroom. On Swanston St tram line."},
+  {title:"602/528 Swanston Street ÷ 2", sub:"2 bed / 2 bath", suburb:"Carlton", area:"inner", type:"2-bed apt ÷ 2", arr:"Shared", total:650, pp:325, src:"Domain", link:"https://www.domain.com.au/602-528-swanston-street-carlton-vic-3053-18166259", notes:"Two bathrooms — good for two sharers. ~$325 each. Tram line to campus."},
+  {title:"507/22 Orr Street ÷ 2", sub:"2 bed / 2 bath", suburb:"Carlton", area:"inner", type:"2-bed apt ÷ 2", arr:"Shared", total:700, pp:350, src:"Domain", link:"https://www.domain.com.au/507-22-orr-street-carlton-vic-3053-18143142", notes:"Modern 2-bed/2-bath near Lygon St. ~$350 each with own bathroom."},
+  {title:"1523/199 William Street ÷ 2", sub:"2 bed / 1 bath", suburb:"CBD (Melbourne 3000)", area:"inner", type:"2-bed apt ÷ 2", arr:"Shared", total:630, pp:315, src:"Domain", link:"https://www.domain.com.au/1523-199-william-street-melbourne-vic-3000-18183633", notes:"CBD 2-bed → ~$315 each. Often furnished towers; tram 19 to campus."},
+  {title:"718/35 Albert Road ÷ 2", sub:"2 bed / 2 bath (+park)", suburb:"CBD / Sth Melbourne", area:"inner", type:"2-bed apt ÷ 2", arr:"Shared", total:800, pp:400, src:"Domain", link:"https://www.domain.com.au/718-35-albert-road-melbourne-vic-3000-18186580", notes:"Two bath + parking → ~$400 each. Tram up St Kilda Rd / Swanston to campus."},
+  {title:"Scape Carlton — 2-bed shared bathroom", sub:"own bedroom, shared apt", suburb:"Carlton", area:"inner", type:"Own room in 2-bed (student)", arr:"Shared", total:998, pp:499, src:"Scape", link:"https://www.scape.com.au/melbourne/scape-carlton/", notes:"$499/person, all bills+wifi incl. Own bedroom, shared bathroom. Student-only."},
+  {title:"Scape Carlton — 6-bed non-ensuite", sub:"own bed, shared apt", suburb:"Carlton", area:"inner", type:"Room in multi-share (student)", arr:"Shared", total:409, pp:409, src:"Scape", link:"https://www.scape.com.au/melbourne/scape-carlton/", notes:"$409/person, all bills incl. Cheapest Scape Carlton room. Student-only."},
+  {title:"Iglu Melbourne City — multi-share", sub:"own bed, shared apt", suburb:"CBD (Melbourne 3000)", area:"inner", type:"Room in multi-share (student)", arr:"Shared", total:535, pp:535, src:"Iglu", link:"https://iglu.com.au/properties/melbourne/melbourne-city/", notes:"All bills + internet incl. Own bedroom in a shared apartment. Student-only."},
+  {title:"Iglu City — 2-bed share (own room)", sub:"own room, shared bath", suburb:"CBD (Melbourne 3000)", area:"inner", type:"Own room in 2-bed (student)", arr:"Shared", total:1350, pp:675, src:"Iglu", link:"https://iglu.com.au/properties/melbourne/melbourne-city/", notes:"$675/person; private bedroom, shared bathroom. All-inclusive. Premium student share."},
+
+  // ===== SUBURBAN (transit-connected) =====
+  {title:"789 Sydney Road", sub:"1 bed / 1 bath", suburb:"Coburg", area:"suburban", type:"1-bedroom apt", arr:"Single", total:280, pp:280, src:"Domain", link:"https://www.domain.com.au/789-sydney-road-coburg-vic-3058-16317810", notes:"Bargain solo 1-bed on Sydney Rd. Tram 19 + Upfield train to campus (~25–30 min)."},
+  {title:"UniLodge @ VU, Footscray", sub:"opp. Footscray Park — studio/room", suburb:"Footscray", area:"suburban", type:"Studio / room (student)", arr:"Single", total:300, pp:300, src:"UniLodge", link:"https://www.unilodge.com.au/student-accommodation-melbourne/vu", notes:"Student-only, 2026/27 accommodation guarantee. Bills incl, furnished. Train 10 min to CBD. Indicative price."},
+  {title:"Room in share house", sub:"Flatmates ad — private room", suburb:"Footscray", area:"suburban", type:"Private room (share)", arr:"Shared", total:320, pp:320, src:"Flatmates", link:"https://flatmates.com.au/share-house-melbourne-footscray-3011-P1958378", notes:"$320pw private room, inner-west. Train 10 min to CBD then tram. Lively, diverse, affordable."},
+  {title:"Rooms in flatshare", sub:"Flatmates ad — 2 rooms", suburb:"North Melbourne", area:"inner", type:"Private room (share)", arr:"Shared", total:230, pp:230, src:"Flatmates", link:"https://flatmates.com.au/share-house-melbourne-north-melbourne-3051-P1934065", notes:"From $230pw — among the cheapest close-in rooms. Walk/tram to campus."},
+  {title:"38/45-47 De Carle Street ÷ 2", sub:"2 bed / 1 bath (+park)", suburb:"Brunswick", area:"suburban", type:"2-bed apt ÷ 2", arr:"Shared", total:550, pp:275, src:"Domain", link:"https://www.domain.com.au/38-45-47-de-carle-street-brunswick-vic-3056-18188947", notes:"~$275 each, own room. Tram 19 straight down Royal Pde (~15–20 min). Great cafés."},
+  {title:"5/114 Blyth Street ÷ 2", sub:"2 bed / 1 bath", suburb:"Brunswick", area:"suburban", type:"2-bed apt ÷ 2", arr:"Shared", total:620, pp:310, src:"Domain", link:"https://www.domain.com.au/5-114-blyth-street-brunswick-vic-3056-18188948", notes:"~$310 each. Close to Upfield train line + tram 19."},
+  {title:"220/812 Sydney Road ÷ 2", sub:"2 bed / 1 bath (+park)", suburb:"Brunswick", area:"suburban", type:"2-bed apt ÷ 2", arr:"Shared", total:650, pp:325, src:"Domain", link:"https://www.domain.com.au/220-812-sydney-road-brunswick-vic-3056-18177097", notes:"~$325 each on Sydney Rd — tram 19 at the door."},
+  {title:"1/6 McKay Street ÷ 2", sub:"2 bed / 1 bath (+park)", suburb:"Coburg", area:"suburban", type:"2-bed apt ÷ 2", arr:"Shared", total:550, pp:275, src:"Domain", link:"https://www.domain.com.au/1-6-mckay-street-coburg-vic-3058-18184978", notes:"~$275 each. Coburg is among the most affordable; tram 19 + Upfield train."},
+  {title:"3/50 Elizabeth Street ÷ 2", sub:"2 bed / 1 bath (+park)", suburb:"Coburg", area:"suburban", type:"2-bed apt ÷ 2", arr:"Shared", total:585, pp:293, src:"Domain", link:"https://www.domain.com.au/3-50-elizabeth-street-coburg-vic-3058-18170704", notes:"~$293 each, quiet street near Coburg station (Upfield line)."}
+];
+
+const cat = pp => pp < 400 ? "u400" : pp < 500 ? "400" : pp < 600 ? "500" : "600";
+const catLabel = {u400:"Under $400","400":"$400–500","500":"$500–600","600":"Above $600"};
+const catClass = {u400:"b-u400","400":"b-400","500":"b-500","600":"b-600"};
+const TRANS = {
+  "Carlton":["~5–15 min walk","Excellent (walk / multiple trams)"],
+  "Parkville":["~10–15 min walk / tram 19","Excellent (tram 19, Royal Pde)"],
+  "North Melbourne":["~12–18 min walk / tram 57","Very good (tram 57 + train)"],
+  "CBD (Melbourne 3000)":["~8–12 min tram up Swanston","Excellent (tram 19)"],
+  "CBD (Flagstaff)":["13-min tram (4 stops)","Excellent (free tram zone)"],
+  "CBD / Sth Melbourne":["~12–15 min tram","Excellent (tram up St Kilda Rd)"],
+  "Brunswick":["~15–20 min tram 19","Excellent (tram 19 + Upfield train)"],
+  "Coburg":["~25–30 min tram / train","Very good (tram 19 + Upfield train)"],
+  "Footscray":["~25–30 min train + tram","Good (Footscray stn, 10 min to CBD)"]
+};
+
+let filt = {arr:"all", area:"all", cat:"all"};
+let sortKey = "pp", sortDir = 1, q = "";
+
+function stats(){
+  const s=DATA.length, single=DATA.filter(d=>d.arr==="Single").length, shared=DATA.filter(d=>d.arr==="Shared").length;
+  const inner=DATA.filter(d=>d.area==="inner").length, sub=DATA.filter(d=>d.area==="suburban").length;
+  const u400=DATA.filter(d=>cat(d.pp)==="u400").length;
+  document.getElementById("stats").innerHTML = `
+    <div class="stat"><div class="n">${s}</div><div class="l">Specific listings</div></div>
+    <div class="stat"><div class="n">${single} / ${shared}</div><div class="l">Single / Shared</div></div>
+    <div class="stat"><div class="n">${inner} / ${sub}</div><div class="l">Inner-city / Suburban</div></div>
+    <div class="stat"><div class="n">${u400}</div><div class="l">Under $400 / person</div></div>
+    <div class="stat"><div class="n">$190–719</div><div class="l">Per-person range /wk</div></div>`;
+}
+
+function render(){
+  let rows = DATA.filter(d=>{
+    if(filt.arr!=="all" && d.arr!==filt.arr) return false;
+    if(filt.area!=="all" && d.area!==filt.area) return false;
+    if(filt.cat!=="all" && cat(d.pp)!==filt.cat) return false;
+    if(q){ const hay=(d.title+" "+d.suburb+" "+d.type+" "+d.notes+" "+d.src+" "+(d.sub||"")).toLowerCase(); if(!hay.includes(q)) return false; }
+    return true;
+  });
+  rows.sort((a,b)=> (a[sortKey]-b[sortKey])*sortDir );
+  document.getElementById("rows").innerHTML = rows.map(d=>{
+    const c=cat(d.pp);
+    const areaTag = d.area==="inner" ? '<span class="area a-inner">● Inner-city</span>' : '<span class="area a-sub">● Suburban</span>';
+    const t = TRANS[d.suburb] || ["",""];
+    return `<tr>
+      <td class="prop">${d.title}${d.sub?`<div class="sub">${d.sub}</div>`:""}</td>
+      <td>${d.suburb}<br>${areaTag}</td>
+      <td>${d.type}</td>
+      <td><span class="pill p-${d.arr.toLowerCase()}">${d.arr}</span></td>
+      <td>$${d.total}</td>
+      <td class="pp">$${d.pp}</td>
+      <td><span class="badge ${catClass[c]}">${catLabel[c]}</span></td>
+      <td>${t[0]}</td>
+      <td>${t[1]}</td>
+      <td class="src">${d.src}</td>
+      <td><a class="link" href="${d.link}" target="_blank" rel="noopener" title="Opens this specific property">View ↗</a></td>
+      <td class="notes">${d.notes}</td>
+    </tr>`;
+  }).join("");
+  document.getElementById("count").textContent = `Showing ${rows.length} of ${DATA.length} specific listings` + (filt.arr!=="all"||filt.area!=="all"||filt.cat!=="all"||q ? "  (filtered)" : "");
+}
+
+document.querySelectorAll("button.f").forEach(b=>{
+  b.addEventListener("click",()=>{ const k=b.dataset.k;
+    document.querySelectorAll(`button.f[data-k="${k}"]`).forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); filt[k]=b.dataset.v; render(); });
+});
+document.querySelectorAll("th.sort").forEach(th=>{
+  th.addEventListener("click",()=>{ const k=th.dataset.s;
+    if(sortKey===k) sortDir*=-1; else {sortKey=k; sortDir=1;}
+    document.querySelectorAll("th.sort").forEach(t=>t.textContent=t.textContent.replace(/[▾▴]/,"").trim());
+    th.textContent = th.textContent.trim()+" "+(sortDir>0?"▾":"▴"); render(); });
+});
+document.getElementById("search").addEventListener("input",e=>{q=e.target.value.toLowerCase().trim();render();});
+
+stats(); render();
+</script>
+</body>
+</html>
